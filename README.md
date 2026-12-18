@@ -51,54 +51,41 @@ An important feature of your project is that it uses a locally hosted LLM throug
 
 Your application follows a typical RAG pipeline with two major processes.
 
-**A. Document ingestion pipeline**
-**1. PDF document upload: **The user provides a PDF document containing information such as company policies, manuals or business documents.
+***A. Document ingestion pipeline***
+
+**1. PDF document upload:** The user provides a PDF document containing information such as company policies, manuals or business documents.
 
 **2. Text extraction:** LangChain's PyPDFLoader extracts textual content from the PDF, along with page metadata.
 
-**3. Text chunking:**The extracted text is divided into smaller chunks using a text splitter.
+**3. Text chunking:** The extracted text is divided into smaller chunks using a text splitter. 
    
    Your configured settings:
    - Chunk size: 500 characters
    - Chunk overlap: 100 characters
-4. Embedding generation
-   
-   The Nomic Embed Text model converts each text chunk into a numerical vector representing its semantic meaning.
-5. Vector database storage
-   
-   The text chunks, metadata and embeddings are stored in MongoDB Atlas.
-B. Question answering pipeline
-1. User query
-   
-   The user asks a question in natural language.
-2. Query embedding
-   
-   The same embedding model converts the question into a vector.
-3. Semantic retrieval
-   
-   MongoDB Atlas Vector Search searches for document chunks that are semantically similar to the question.
-4. Context preparation
-   
-   The retrieved document chunks are supplied as context to the language model.
-5. LLM response generation
-   
-   Ollama runs Qwen 2.5:3B locally and generates a response using the retrieved context.
-6. Answer presentation
-   
-   The generated response is returned to the user through the application interface.
-Overall architecture
 
-PDF Documents
-PyPDFLoader + Text Chunking
+**4. Embedding generation:** The Nomic Embed Text model converts each text chunk into a numerical vector representing its semantic meaning.
 
-Nomic Embedding Model
+**5. Vector database storage:** The text chunks, metadata and embeddings are stored in MongoDB Atlas.
 
-MongoDB Atlas Vector Database
+***B. Question answering pipeline***
 
-Semantic Retrieval
+**1. User query:**   The user asks a question in natural language.
 
-Ollama – Qwen 2.5:3B
+**2. Query embedding:**   The same embedding model converts the question into a vector.
 
-Context-Aware AI Answer
+**3. Semantic retrieval:**  MongoDB Atlas Vector Search searches for document chunks that are semantically similar to the question.
+
+**4. Context preparation:**   The retrieved document chunks are supplied as context to the language model.
+
+**5. LLM response generation:**   Ollama runs Qwen 2.5:3B locally and generates a response using the retrieved context.
+
+**6. Answer presentation:**   The generated response is returned to the user through the application interface.
+
+**Overall architecture**
+
+```mermaid
+flowchrt TD
+A[PDF Documents] --> B[PyPDFLoader + Text Chunking] -->  C[Nomic Embedding Model] --> D[MongoDB Atlas Vector Database] --> E[Semantic Retrieval] --> F[Ollama – Qwen 2.5:3B] --> G[Context-Aware AI Answer]
+```
 
 
