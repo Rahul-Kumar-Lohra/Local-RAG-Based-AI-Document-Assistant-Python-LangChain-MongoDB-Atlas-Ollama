@@ -7,7 +7,8 @@ The project demonstrates how to build a Generative AI application that can read 
 **Local RAG-Based AI Document Assistant**
 _Generative AI Project_
 An intelligent document assistant that allows users to ask natural-language questions about PDF documents and retrieve relevant answers using semantic search and a locally hosted LLM.
-![Uploading image.png…]()
+
+[Uploading image.png…]()
 
 
 
