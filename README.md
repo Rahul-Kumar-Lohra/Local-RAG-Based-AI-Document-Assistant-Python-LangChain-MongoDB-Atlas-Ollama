@@ -1,12 +1,4 @@
-# rag_projects
-
-The project demonstrates how to build a Generative AI application that can read PDF documents, convert their content into vector embeddings, store them in a vector database, retrieve relevant information, and use a locally running Large Language Model (LLM) to generate context-aware answers.
-
-**1. Project overview**
-
-**Local RAG-Based AI Document Assistant**
-_Generative AI Project_
-An intelligent document assistant that allows users to ask natural-language questions about PDF documents and retrieve relevant answers using semantic search and a locally hosted LLM.
+# Local RAG-Based AI Document Assistant
 
 <img width="2880" height="1574" alt="how-rag-works" src="https://github.com/user-attachments/assets/a1f41982-0bb1-449f-b042-2df4ced252fe" />
 
@@ -24,7 +16,6 @@ flowchart TD
     E --> F[Ollama - Qwen 2.5:3B]
     F --> G[Context-Aware AI Answer]
 ```
-# Local RAG-Based AI Document Assistant
 
 ### Retrieval-Augmented Generation (RAG) | Generative AI | Local LLM | Semantic Search
 
